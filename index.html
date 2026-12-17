@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POP! Fizz — Under Pressure · Interactive Soda Design</title>
+<meta name="description" content="Explore POP! Fizz, a fictional soda brand with four flavors, interactive 3D cans, a pressure chamber and a custom 12-pack builder. A design project, not a store.">
+<meta name="theme-color" content="#daf525">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="POP! Fizz">
+<meta property="og:title" content="POP! Fizz — Under Pressure">
+<meta property="og:description" content="Four fictional flavors. Spin the cans, release the fizz and build a virtual 12-pack.">
+<meta property="og:image" content="social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acid Lime can over the black POP! lettering on a lime and cream background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POP! Fizz — Under Pressure">
+<meta name="twitter:description" content="An interactive design project for a fictional soda brand.">
+<meta name="twitter:image" content="social.jpg">
+<meta name="twitter:image:alt" content="The POP! Fizz Acid Lime can and the Under Pressure headline.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"POP! Fizz — Under Pressure","inLanguage":"en","description":"An interactive creative development project for a fictional beverage brand. No real products are sold."}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#archive">Skip to flavor archive</a>
+<noscript>POP! Fizz is an interactive project for a fictional soda brand. Enable JavaScript to explore Acid Lime, Bitter Citrus, Carbon Black and Sour Tonic.</noscript>
+<div class="track"><div class="stage">
+<header tabindex="-1">
+<img class="logo" src="assets/pop-fizz.svg" alt="POP! Fizz">
+<nav aria-label="Main"><button data-open="flavors">Flavors</button><button data-open="about">About</button><button data-go="pack">Shop</button><button data-go="archive">[ARCHIVE]</button></nav>
+<div class="tools"><button class="solid" data-open="meet">MEET THE FIZZ</button><button data-open="cart">CART [<span id="count">00</span>]</button><button class="menu" data-open="menu">MENU</button></div>
+</header>
+<main>
+<div class="art" aria-hidden="true">
+<div class="grid"></div>
+<div class="word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 650" role="img" aria-label="POP!">
+<g fill="#050504" fill-rule="evenodd" transform="matrix(1 -.23 0 1 0 161)">
+<path id="p-left" d="M0 0H91Q186 0 186 112V190Q186 317 91 317H73V490H0Z M73 69V249H89Q113 249 113 210V109Q113 69 89 69Z"/>
+<path id="o" d="M307 -3Q406 -3 406 122V370Q406 499 307 499Q204 499 204 370V122Q204 -3 307 -3Z M307 68Q276 68 276 115V377Q276 426 307 426Q337 426 337 377V115Q337 68 307 68Z"/>
+<path id="p-right" transform="translate(419)" d="M0 0H91Q186 0 186 112V190Q186 317 91 317H73V490H0Z M73 69V249H89Q113 249 113 210V109Q113 69 89 69Z"/>
+<path id="bang" d="M624 0H700L676 376H637Z M625 413H685V495H625Z"/>
+</g></svg>
+</div>
+<svg class="wires" viewBox="0 0 760 605" fill="none" stroke="#26251f">
+<defs><g id="joint"><rect x="-6" y="-3.5" width="12" height="7" rx="3"/><rect x="-6.5" y="-2" width="13" height="4" rx="2"/></g></defs>
+<path d="M715 114L727 209L672 284M717 168L726 210L679 269M726 210L681 282M471 366L622 497L727 542L759 570M469 368L622 499L726 544L757 571M466 367L626 471" stroke-width="1.5"/>
+
+<path d="M727 210L784 181M622 497L663 574M715 114L750 65" stroke-width=".5" stroke-dasharray="1 1"/>
+<use href="#joint" transform="translate(727 209) rotate(-65)"/><use href="#joint" transform="translate(622 497) rotate(24)"/><use href="#joint" transform="translate(726 542) rotate(32)"/>
+<g stroke-width=".65"><circle cx="183" cy="544" r="5"/><circle cx="171" cy="533" r="2"/><path d="M161 513h10m-5 -5v10M151 546l6 6m0 -6l-6 6"/></g>
+</svg>
+<canvas class="mist" width="1140" height="1080"></canvas>
+<canvas class="foam" width="855" height="810"></canvas>
+</div>
+<button class="product" aria-describedby="instruction" data-open="meet"><span class="product-name">View flavor details</span><span class="shell" aria-hidden="true"><img draggable="false" fetchpriority="high" src="assets/acid-lime.png" alt="POP! Fizz Acid Lime"><svg class="sleeve" viewBox="0 0 320 404" aria-hidden="true"></svg></span><canvas aria-hidden="true" class="vessel"></canvas></button>
+<span class="meter" aria-hidden="true"><span>HOLD + DRAG</span><em></em></span>
+<button class="dimension" aria-label="2D / 3D product" aria-pressed="false" title="Switch 2D / 3D">2D</button>
+<small class="sys">SYS-01 // 330ML // PSI 120</small>
+<small class="pressure">8.4 BAR // PRESSURIZED</small>
+<div class="copy">
+<h1 aria-label="Controlled explosion under pressure"><span>C<em class="port">O</em>NTROLLED</span><span>EXPL<em class="port">O</em>SION</span><span>UNDER PRESSURE</span></h1>
+<p>EXTRA CARBONATED SODA. SERVED LOUD.<br>HANDLE WITH CARE.</p>
+<div class="actions"><button class="meet" data-open="meet"><i></i>MEET THE FIZZ <span>→</span><i></i></button><button class="explore" data-open="bubble">EXPLORE THE BUBBLE [↓]</button></div>
+</div>
+<div class="ticks" aria-hidden="true"><b></b><b></b></div>
+<div class="rail" role="group" aria-label="Select flavor"></div>
+<div class="marks" aria-hidden="true">⌖<br> + ˚</div>
+<div class="seal" aria-hidden="true">⌗ ◉</div>
+</main>
+<footer><button id="jump">SCROLL TO BREAK THE GRID ↓</button></footer>
+<section class="sheet" aria-label="Breaking the Grid" inert>
+  <div class="spec">
+    <div class="batch">SEC. 02 / PRODUCT FILE <span>PF–024</span></div>
+    <div class="story">
+      <mark>NEW RELEASE // SMALL BATCH</mark>
+      <h2 tabindex="-1" aria-label="Built to burst"><span>BUILT</span><span>TO <small>HIGH CARBONATION<br> / 8.4 BAR</small></span><span>BURST<sup>™</sup></span></h2>
+      <p class="notes"></p>
+      <div class="choices"><button class="next">Next flavor <b>→</b></button><button data-open="meet">Can details ⊕</button><small>330 ML<br>EXTRA FIZZ</small></div>
+    </div>
+    <div class="diagram">
+      <canvas class="blueprint" aria-hidden="true"></canvas>
+      <svg class="leaders" viewBox="0 0 600 560" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M75 186H140L215 241M499 94H442L382 156M75 482H166L220 418"/>
+        <g fill="currentColor"><circle cx="215" cy="241" r="4"/><circle cx="382" cy="156" r="4"/><circle cx="220" cy="418" r="4"/></g>
+      </svg>
+      <button class="pin flavor" data-open="meet">01 / ACID LIME</button>
+      <button class="pin bar" data-open="bubble">CAN PRESSURE<br>8.4 BAR +</button>
+      <span class="pin temp">SERVE<br>ICE COLD</span>
+      <small class="scale-label">FIG. 02 / FIZZ FIELD</small>
+    </div>
+  </div>
+  <div class="strip"><button id="back">↑ RETURN TO TOP</button><span>CONTROLLED EXPLOSION &nbsp; // &nbsp; THE FIZZ IS REAL &nbsp; // &nbsp; BATCH 024</span><span>✳ &nbsp; UNDER PRESSURE &nbsp; ✳</span><button id="enter">PRESSURE CHAMBER ↓</button></div>
+</section>
+<section class="chamber" inert aria-labelledby="pressure-title">
+  <canvas class="tracks" aria-hidden="true"></canvas>
+  <div class="instrument">
+    <button class="sound" aria-pressed="true" aria-label="Sound on">◖)) SOUND ON</button>
+    <div class="reading">PRESSURE GAUGE<br><span>08.4 BAR</span><i></i></div>
+  </div>
+  <h2 id="pressure-title" tabindex="-1" aria-label="Controlled explosion under pressure">
+    <span class="west"><b>CONTROLLED</b><b>UNDER</b></span>
+    <span class="east"><b>EXPLOSION</b><b>PRESSURE</b></span>
+  </h2>
+  <div class="valve">
+    <button class="vent" aria-describedby="gesture">RELEASE THE FIZZ</button>
+    <div id="gesture">HOLD & RELEASE · TAP FOR AUTO</div>
+  </div>
+  <div class="telemetry"><button id="previous">↑ PRODUCT FILE</button><button class="sample" aria-label="Change flavor"></button><button data-go="inside"><span>330 ML // CH. 03 · </span>INSIDE ↓</button></div>
+  <div class="sr" role="status"></div>
+</section>
+</div>
+</div>
+<section id="inside" class="chapter" aria-labelledby="inside-title" tabindex="-1">
+  <div class="exposure" aria-hidden="true"><div class="negative"></div><div class="negative"></div></div>
+  <div class="register"><button data-go="chamber">↑ CH. 03</button><span>04 / TASTING NOTES</span><button data-go="archive">ARCHIVE ↓</button></div>
+  <h2 id="inside-title">WHAT’S INSIDE?</h2>
+  <div class="tasting"><span></span><span></span><span></span></div>
+  <div class="loupe" aria-hidden="true"></div>
+  <div class="transport">
+    <button data-step="-1" aria-label="Previous flavor">←</button>
+    <div aria-live="polite"><small></small><strong></strong></div>
+    <button data-step="1" aria-label="Next flavor">→</button>
+  </div>
+</section>
+<section id="archive" class="chapter" aria-labelledby="archive-title" tabindex="-1">
+  <div class="register"><button data-go="inside">↑ TASTING NOTES</button><button data-open="cart">CART [<span id="sum">00</span>]</button></div>
+  <div class="archive-head"><h2 id="archive-title">05 / FLAVOR ARCHIVE</h2><span>BATCH 01<br>4 EDITIONS × 330 ML</span></div>
+  <span id="spin-help" hidden>In 3D, drag or use up and down to rotate. Home resets the view. Left and right select a flavor.</span><div class="lineup" role="group" aria-label="Select a can. Drag the selected can to rotate it."></div>
+  <div class="record">
+    <div aria-live="polite"><strong></strong><p></p></div>
+    <button data-go="inside">WHAT’S INSIDE? ↑</button><button data-open="meet">VIEW CAN →</button>
+  </div>
+  <div class="register"><button data-go="top">↑ RETURN TO TOP</button><span class="rotate-tip"></span><button data-go="burst">06 / BUILT TO BURST ↓</button><button data-open="archive">BATCH INDEX +</button></div>
+</section>
+<section id="burst" tabindex="-1" aria-labelledby="burst-title">
+  <div class="film" role="img"></div><div class="film" aria-hidden="true"></div>
+  <div class="issue"><button data-go="archive">↑ 05 / ARCHIVE</button><span>POP! VOLUME &nbsp; / &nbsp; STREET SERIES &nbsp; — &nbsp; ACID LIME</span><button data-go="pack">BUILD A PACK ↓</button></div>
+  <h2 id="burst-title">BUILT<br>TO BURST</h2>
+  <button class="pass" data-go="pack">POP! FIZZ / VOL. 06 <br><b>AFTER DARK ↓</b></button>
+  <button class="proof"><i></i><b></b></button>
+  <div class="frames"><span aria-live="polite"></span><button aria-label="Previous frame">←</button><button aria-label="Next frame">→</button></div>
+</section>
+<section id="pack" tabindex="-1" aria-labelledby="pack-title">
+  <div class="issue"><button data-go="burst">↑ STREET SERIES</button><span>07 / MIX & MATCH</span><button data-open="cart">CART [<span id="bag">00</span>]</button></div>
+  <div class="mixer">
+    <div class="mixhead"><h2 id="pack-title">GRAB YOUR FIZZ</h2>
+    <div><strong>BUILD YOUR 12-PACK</strong><button id="even">MIX ALL FOUR →</button></div></div>
+    <div class="pickers"></div>
+    <div class="packing">
+      <div class="crate">
+        <div class="turntable" role="group" aria-label="Pack preview"><div class="flat" aria-hidden="true"></div><canvas aria-hidden="true"></canvas></div>
+        <div class="cratebar"><button id="empty">RESET ↺</button><span id="turnhint"></span></div>
+        <div class="total"><b role="status"></b><div aria-hidden="true"></div></div>
+      </div>
+      <button id="checkout" disabled></button>
+    </div>
+  </div>
+</section>
+<div class="end" role="contentinfo">
+  <div class="issue"><span>POP! FIZZ / UNDER PRESSURE</span><button data-go="inside">TASTING NOTES</button><button data-go="archive">ARCHIVE</button><button data-open="about">ABOUT</button><button data-go="top">BACK TO TOP ↑</button></div>
+  <button class="endtype" data-go="top" aria-label="POP! Fizz · Back to top">POP! FIZZ<span>↑</span></button>
+</div>
+<span hidden id="instruction">Hold and drag or hold Space to build pressure. Release to burst. Click or press Enter for details.</span>
+<dialog data-lenis-prevent aria-labelledby="heading"><button class="close" aria-label="Close">×</button><small>POP! FIZZ / 330 ML</small><h2 id="heading"></h2><div id="body"></div></dialog>
+<script src="vendor/gsap.min.js"></script>
+<script src="app.js"></script>
+<svg class="stamp" width="0" height="0" style="position:absolute" aria-hidden="true">
+<g fill="var(--ink-label)" fill-rule="evenodd">
+<path d="M2 8H110Q207 8 207 116V192Q207 300 110 300H79V470H2Z M79 79V230H101Q131 230 131 194V114Q131 79 101 79Z"/>
+<path d="M334 1Q439 1 439 127V352Q439 477 334 477Q229 477 229 352V127Q229 1 334 1Z M334 75Q308 75 308 111V367Q308 403 334 403Q360 403 360 367V111Q360 75 334 75Z"/>
+<path transform="translate(470)" d="M2 8H110Q207 8 207 116V192Q207 300 110 300H79V470H2Z M79 79V230H101Q131 230 131 194V114Q131 79 101 79Z"/>
+<path d="M705 8H788L776 324H717Z"/>
+<path d="M610 356H857V475H610Z M641 382H684V394H655V411H681V423H655V450H641Z M693 382H708V450H693Z M720 382H768V394L736 438H770V450H718V438L750 394H720Z M780 382H829V394L796 438H831V450H778V438L811 394H780Z"/>
+</g></svg>
+<script src="sleeves.js"></script>
+<!-- volume modules -->
+<script src="volume.js"></script>
+<script src="motion.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="chamber.js"></script>
+<script src="grid.js"></script>
+<script src="archive.js"></script>
+<script src="burst.js"></script>
+</body></html>
