@@ -9,6 +9,8 @@ const volume=(()=>{
   const constrained=navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2;
   const fixed=new URLSearchParams(location.search).get('view');
   let rig,loading=false,on=false,automatic=true,version=0,px=0,stamp='',last=0,slow=0;
+  let lens=null,opened=0,announce;
+  const ready=new Promise(resolve=>announce=resolve);
   let p=0,q=0,turn=0,bend=0,dx=0,dy=0,speed=0,angle=0,load=0,kick=0,roll=0;
   let chamberTurn=0,charge=0,recoil=0,elapsed=-1,jitter=0;
   const swap={angle:0};
@@ -22,16 +24,17 @@ const volume=(()=>{
     slow=last=0;
   }
   function failed(){
-    display(false);toggle.disabled=true;
+    display(false);toggle.disabled=true;announce(false);
     toggle.title='2D · WebGL unavailable';
   }
   function size(){
-    if(!rig)return;
+    if(!rig||lens)return;
     const target=clamp(360,modest?650:coarse?760:1010,Math.round(can.offsetWidth*1.56*Math.min(2,devicePixelRatio*1.42)));
     if(px!==target){px=target;rig.resize(px);stamp='';render()}
   }
   function render(){
     if(!on||document.hidden)return;
+    const ajar=opened*(1-clamp(0,1,(turn-.28)/.22));
     const minimal=reduced.matches;
     const hand=p===0&&!minimal;
     const night=q?chamberTurn:0;
@@ -47,7 +50,11 @@ const volume=(()=>{
       (hand?-dy*.006+load*.25+roll*.004:0)+.18*bend*Math.cos(spin)+twist*.12+burst*.62;
     const tilt=-(27+(hand?angle:0)-17*turn-27*bend-10*night-13*wind+settle*14+(q?jitter:0)*.55)*rad;
     const blast=burst*(1-Math.exp(-elapsed*52))*1.4;
-    const key=[yaw,pitch,tilt,twist,blast,night].map(v=>Math.round(v*1400)).join('/');
+    if(lens){
+      try{rig.pose(lens({yaw,pitch,roll:-27*rad,tilt,night,pressure:twist,blast,open:ajar,color:hues[active]}))}catch{failed()}
+      return;
+    }
+    const key=[yaw,pitch,tilt,twist,blast,night,ajar].map(v=>Math.round(v*1400)).join('/');
     if(key===stamp)return;
     stamp=key;
     const now=performance.now();
@@ -60,7 +67,7 @@ const volume=(()=>{
       else{display(false);toggle.title='2D for performance · select to retry 3D';return}
     }
     try{
-      rig.pose({yaw,pitch,roll:-27*rad,tilt,night,pressure:twist,blast,color:hues[active]});
+      rig.pose({yaw,pitch,roll:-27*rad,tilt,night,pressure:twist,blast,open:ajar,color:hues[active]});
     }catch{failed()}
   }
   // Standalone builds already have these scripts. In 2D skip both files.
@@ -77,12 +84,12 @@ const volume=(()=>{
       if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))throw Error();
       if(!rig){
         if(typeof FizzModel==='undefined')await Promise.all([loadScript('vendor/vessel.js'),loadScript('vendor/prints.js')]);
-        rig=await FizzModel.makeCan(canvas,printMaps,active,modest?1024:coarse?1280:2048);
+        rig=await FizzModel.makeCan(canvas,printMaps,active,modest?1024:coarse?1280:2048,true);
         rig.renderer.debug.onShaderError=failed;
       }
       let requested;
       do{requested=active;await rig.change(requested)}while(requested!==active);
-      size();stamp='';display(true);render();
+      size();stamp='';display(true);render();announce(true);
     }catch{failed()}
     finally{loading=false}
   }
@@ -97,7 +104,7 @@ const volume=(()=>{
   document.addEventListener('visibilitychange',()=>{stamp='';render()});
   rail.addEventListener('flavor',async({detail:{index,previous}})=>{
     if(!on||index===previous)return;
-    const token=++version;
+    const token=++version;opened=0;
     try{
       await rig.change(index);
       if(token!==version||!on)return;
@@ -108,9 +115,10 @@ const volume=(()=>{
       render();
     }catch{failed()}
   });
-  if(fixed==='3d'||(!constrained&&fixed!=='2d'))enable();
+  if(fixed==='3d'||(!constrained&&fixed!=='2d'))enable();else announce(false);
   return {
-    get on(){return on},
+    get on(){return on},get rig(){return rig},ready,modest,render,
+    set lens(fn){lens=fn;stamp='';slow=last=0},set opened(v){opened=v},refit(){px=0;size()},
     hero(...values){[dx,dy,speed,angle,load,kick,roll]=values;if(!p)render()},
     scroll(...values){[p,q,turn,bend]=values;if(!q)render()},
     chamber(...values){[chamberTurn,charge,recoil,elapsed,jitter]=values;render()}

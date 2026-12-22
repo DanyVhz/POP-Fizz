@@ -1,28 +1,33 @@
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const burst=$('#burst'),frames=[...burst.querySelectorAll('.film')];
- const captions=['01 / CURBSIDE','02 / OFF THE GROUND'];
- const descriptions=['A skater on the curb holding a cold Acid Lime can under direct flash.','A skateboarder jumping over the lens against the night sky.'];
+ const captions=['01 / FULL DROP','02 / CURBSIDE','03 / OFF THE GROUND'];
+ const descriptions=['The four POP! Fizz cans bursting open against the dark.','A skater on the curb holding a cold Acid Lime can under direct flash.','A skateboarder jumping over the lens against the night sky.'];
  const packTitle=$('#pack-title');
  function measure(){
    burst.style.setProperty('--filmW',Math.ceil(burst.clientHeight*2.016)+'px');
-   packTitle.style.setProperty('--fit-pack',$('.mixhead').clientWidth/packTitle.offsetWidth);
+   packTitle.style.setProperty('--fit-pack',$('.mixhead').clientWidth/inkWidth(packTitle));
  }
  document.fonts.ready.then(measure);
  const observer=new ResizeObserver(measure);
  observer.observe(burst);observer.observe($('.mixhead'));
- let frame=0,press;
+ let frame=0,layer=1,press;
  function advance(direction){
-   frame=direction?(frame+1)%2:0;
-   const photo=frames[frame],old=frames[1-frame];
+   const total=campaign.length,last=frame,next=n=>(n+1)%total;
+   frame=direction?(frame+direction+total)%total:0;
+   // Two layers are enough for any number of frames.
+   layer=1-layer;
+   const photo=frames[layer],old=frames[1-layer];
+   if(burst.classList.contains('media-ready'))photo.style.backgroundImage='url("'+campaign[frame]+'")';
+   $('.proof i').style.backgroundImage=burst.classList.contains('media-ready')?'url("'+campaign[next(frame)]+'")':'';
    gsap.killTweensOf(frames);
    photo.style.zIndex='-2';old.style.zIndex='-3';
    photo.setAttribute('role','img');photo.setAttribute('aria-label',descriptions[frame]);
    photo.removeAttribute('aria-hidden');old.setAttribute('aria-hidden','true');
    $('.frames span').textContent=captions[frame];
    burst.dataset.frame=frame;
-   $('.proof').setAttribute('aria-label','Next / 0'+(2-frame)+' '+captions[1-frame].split(' / ')[1]);
-   $('.proof b').textContent='NEXT / 0'+(2-frame);
+   $('.proof').setAttribute('aria-label','Next / '+captions[next(frame)]);
+   $('.proof b').textContent='NEXT / '+captions[next(frame)].slice(0,2);
    gsap.set(old,{clipPath:'none',filter:'none',scale:1});
    gsap.set(photo,{visibility:'visible',clipPath:'none',filter:'none',scale:1});
    if(!direction||reduce.matches)return;
@@ -31,6 +36,7 @@
  }
  $('.proof').onclick=()=>advance(1);
  advance(0);
+ addEventListener('plate',()=>{if(burst.classList.contains('media-ready')&&!frames[layer].style.backgroundImage){frames[layer].style.backgroundImage='url("'+campaign[frame]+'")';$('.proof i').style.backgroundImage='url("'+campaign[(frame+1)%campaign.length]+'")'}});
  burst.querySelectorAll('.frames button').forEach((el,i)=>el.onclick=()=>advance(i?1:-1));
  burst.onpointerdown=e=>{press=e.target.closest('button')?null:[e.clientX,e.clientY]};
  burst.onpointerup=e=>{
@@ -40,12 +46,12 @@
  burst.onpointercancel=()=>press=null;
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
    // The pressure gauge opens into the macro shot, then the contact sheet feeds into the campaign.
-   gsap.fromTo('.exposure',{clipPath:'circle(9% at 50% 45%)'},{clipPath:'circle(76% at 50% 45%)',ease:'none',scrollTrigger:{trigger:'#inside',start:'top 94%',end:'top 18%',scrub:true}});
+   gsap.fromTo('.exposure',{clipPath:'circle(9% at 70% 50%)'},{clipPath:'circle(110% at 70% 50%)',ease:'none',scrollTrigger:{trigger:'#inside',start:'top 94%',end:'top 18%',scrub:true}});
    gsap.fromTo('#burst',{'--filmInset':'7%'},{'--filmInset':'0%',ease:'none',scrollTrigger:{trigger:'#burst',start:'top bottom',end:'top 28%',scrub:true}});
    gsap.fromTo('#burst-title',{skewX:-15,yPercent:35},{skewX:0,yPercent:0,ease:'none',scrollTrigger:{trigger:burst,start:'top bottom',end:'top 10%',scrub:true}});
  });
  const tray=$('.turntable'),canvas=tray.querySelector('canvas'),flat=$('.flat');
- const colors=['#d9f436','#ff8a30','#c1bdea','#ff95bc'];
+ const colors=['#d9f436','#ff8a30','#b4b2ff','#ff95bc'];
  const urls=[...document.querySelectorAll('.lineup img')].map(img=>img.src);
  const capacity=12;
  let list=[],rig,building=false,near=false,bad=false,grab;
@@ -110,7 +116,7 @@
    $('#empty').disabled=!list.length&&!beforeReset;
    $('#empty').textContent=beforeReset?'UNDO RESET ↶':'RESET ↺';
    $('#checkout').disabled=!!left;
-   $('#checkout').textContent=left?'ADD '+left+' MORE '+(left===1?'CAN':'CANS'):'ADD 12-PACK TO CART →';
+   $('#checkout').textContent=left?'ADD '+left+' MORE '+(left===1?'CAN':'CANS'):'ADD 12-PACK TO CART '+(catalog.price.pack==null?'→':'· '+money(catalog.price.pack));
    // Native disabled controls drop keyboard focus. Land on the next usable action.
    if(focused.disabled&&focused.closest('#pack')){
      const source=controls.find(c=>c.minus===focused);

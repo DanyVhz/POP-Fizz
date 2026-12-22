@@ -28,13 +28,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+// Decide before the first paint whether the visit starts on the sealed can.
+(function(d){var n=navigator,q=new URLSearchParams(location.search);
+if(q.get('intro')==='0'||q.get('view')==='2d'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||(n.connection&&n.connection.saveData)||n.deviceMemory<=2||n.hardwareConcurrency<=2&&q.get('view')!=='3d'||!window.WebGL2RenderingContext)return;
+d.classList.add('sealed');setTimeout(function(){if(!window.pressure)d.classList.remove('sealed')},7000)})(document.documentElement)
+</script>
 <a class="skip" href="#archive">Skip to flavor archive</a>
 <noscript>POP! Fizz is an interactive project for a fictional soda brand. Enable JavaScript to explore Acid Lime, Bitter Citrus, Carbon Black and Sour Tonic.</noscript>
+<div class="dock" inert>
+<button class="dock-logo" data-go="top" aria-label="POP! Fizz, back to top"><img src="assets/pop-fizz.svg" alt=""></button>
+<nav aria-label="Sections"><button data-open="flavors">Flavors</button><button data-go="inside">Inside</button><button data-go="archive">Archive</button><button data-go="burst">Street</button><button data-open="about">About</button></nav>
+<div><button class="dock-pack" data-go="pack">BUILD A PACK</button><button data-open="cart">CART [<span class="count">00</span>]</button><button class="menu" data-open="menu">MENU</button></div>
+</div>
 <div class="track"><div class="stage">
 <header tabindex="-1">
 <img class="logo" src="assets/pop-fizz.svg" alt="POP! Fizz">
-<nav aria-label="Main"><button data-open="flavors">Flavors</button><button data-open="about">About</button><button data-go="pack">Shop</button><button data-go="archive">[ARCHIVE]</button></nav>
-<div class="tools"><button class="solid" data-open="meet">MEET THE FIZZ</button><button data-open="cart">CART [<span id="count">00</span>]</button><button class="menu" data-open="menu">MENU</button></div>
+<nav aria-label="Main"><button data-open="flavors">Flavors</button><button data-open="about">About</button><button data-open="shop">Shop</button><button data-go="archive">[ARCHIVE]</button></nav>
+<div class="tools"><button class="solid" data-go="pack">BUILD A PACK</button><button data-open="cart">CART [<span id="count" class="count">00</span>]</button><button class="menu" data-open="menu">MENU</button></div>
 </header>
 <main>
 <div class="art" aria-hidden="true">
@@ -66,7 +77,7 @@
 <div class="copy">
 <h1 aria-label="Controlled explosion under pressure"><span>C<em class="port">O</em>NTROLLED</span><span>EXPL<em class="port">O</em>SION</span><span>UNDER PRESSURE</span></h1>
 <p>EXTRA CARBONATED SODA. SERVED LOUD.<br>HANDLE WITH CARE.</p>
-<div class="actions"><button class="meet" data-open="meet"><i></i>MEET THE FIZZ <span>→</span><i></i></button><button class="explore" data-open="bubble">EXPLORE THE BUBBLE [↓]</button></div>
+<div class="actions"><button class="meet" data-open="meet"><i></i>MEET THE FIZZ <span>→</span><i></i></button><button class="explore" data-go="pack">BUILD A 12-PACK [↓]</button></div>
 </div>
 <div class="ticks" aria-hidden="true"><b></b><b></b></div>
 <div class="rail" role="group" aria-label="Select flavor"></div>
@@ -118,36 +129,33 @@
 </div>
 <section id="inside" class="chapter" aria-labelledby="inside-title" tabindex="-1">
   <div class="exposure" aria-hidden="true"><div class="negative"></div><div class="negative"></div></div>
-  <div class="register"><button data-go="chamber">↑ CH. 03</button><span>04 / TASTING NOTES</span><button data-go="archive">ARCHIVE ↓</button></div>
-  <h2 id="inside-title">WHAT’S INSIDE?</h2>
+  <h2 id="inside-title"><span>WHAT’S</span> <span>INSIDE?</span></h2>
   <div class="tasting"><span></span><span></span><span></span></div>
   <div class="loupe" aria-hidden="true"></div>
-  <div class="transport">
+  <div class="serve"><div class="transport">
     <button data-step="-1" aria-label="Previous flavor">←</button>
     <div aria-live="polite"><small></small><strong></strong></div>
     <button data-step="1" aria-label="Next flavor">→</button>
   </div>
+  <button class="quick" data-delta="1">ADD TO CART <span>+</span></button></div>
 </section>
 <section id="archive" class="chapter" aria-labelledby="archive-title" tabindex="-1">
-  <div class="register"><button data-go="inside">↑ TASTING NOTES</button><button data-open="cart">CART [<span id="sum">00</span>]</button></div>
-  <div class="archive-head"><h2 id="archive-title">05 / FLAVOR ARCHIVE</h2><span>BATCH 01<br>4 EDITIONS × 330 ML</span></div>
+  <div class="archive-head"><h2 id="archive-title">FLAVOR ARCHIVE</h2><span>BATCH 01<br>4 EDITIONS × 330 ML</span></div>
   <span id="spin-help" hidden>In 3D, drag or use up and down to rotate. Home resets the view. Left and right select a flavor.</span><div class="lineup" role="group" aria-label="Select a can. Drag the selected can to rotate it."></div>
   <div class="record">
     <div aria-live="polite"><strong></strong><p></p></div>
-    <button data-go="inside">WHAT’S INSIDE? ↑</button><button data-open="meet">VIEW CAN →</button>
+    <button data-go="inside">WHAT’S INSIDE? ↑</button><button data-open="meet">VIEW CAN</button><button class="quick" data-delta="1">ADD TO CART <span>+</span></button>
   </div>
-  <div class="register"><button data-go="top">↑ RETURN TO TOP</button><span class="rotate-tip"></span><button data-go="burst">06 / BUILT TO BURST ↓</button><button data-open="archive">BATCH INDEX +</button></div>
+  <div class="register"><button data-go="top">↑ RETURN TO TOP</button><span class="rotate-tip"></span><button data-go="burst">STREET SERIES ↓</button><button data-open="archive">BATCH INDEX +</button></div>
 </section>
 <section id="burst" tabindex="-1" aria-labelledby="burst-title">
   <div class="film" role="img"></div><div class="film" aria-hidden="true"></div>
-  <div class="issue"><button data-go="archive">↑ 05 / ARCHIVE</button><span>POP! VOLUME &nbsp; / &nbsp; STREET SERIES &nbsp; — &nbsp; ACID LIME</span><button data-go="pack">BUILD A PACK ↓</button></div>
   <h2 id="burst-title">BUILT<br>TO BURST</h2>
-  <button class="pass" data-go="pack">POP! FIZZ / VOL. 06 <br><b>AFTER DARK ↓</b></button>
+  <button class="pass" data-go="pack">ALL FOUR, ONE BOX <br><b>BUILD A PACK ↓</b></button>
   <button class="proof"><i></i><b></b></button>
   <div class="frames"><span aria-live="polite"></span><button aria-label="Previous frame">←</button><button aria-label="Next frame">→</button></div>
 </section>
 <section id="pack" tabindex="-1" aria-labelledby="pack-title">
-  <div class="issue"><button data-go="burst">↑ STREET SERIES</button><span>07 / MIX & MATCH</span><button data-open="cart">CART [<span id="bag">00</span>]</button></div>
   <div class="mixer">
     <div class="mixhead"><h2 id="pack-title">GRAB YOUR FIZZ</h2>
     <div><strong>BUILD YOUR 12-PACK</strong><button id="even">MIX ALL FOUR →</button></div></div>
@@ -163,12 +171,19 @@
   </div>
 </section>
 <div class="end" role="contentinfo">
-  <div class="issue"><span>POP! FIZZ / UNDER PRESSURE</span><button data-go="inside">TASTING NOTES</button><button data-go="archive">ARCHIVE</button><button data-open="about">ABOUT</button><button data-go="top">BACK TO TOP ↑</button></div>
+  <div class="foot">
+    <div><h3>Shop</h3><button data-open="shop">Single cans</button><button data-go="pack">Build a 12-pack</button><button data-open="cart">Cart [<span class="count">00</span>]</button></div>
+    <div><h3>Flavors</h3><button data-pick="0" data-shop="true">Acid Lime</button><button data-pick="1" data-shop="true">Bitter Citrus</button><button data-pick="2" data-shop="true">Carbon Black</button><button data-pick="3" data-shop="true">Sour Tonic</button></div>
+    <div><h3>Explore</h3><button data-go="chamber">Pressure Chamber</button><button data-go="inside">Tasting notes</button><button data-go="burst">Street series</button><button data-open="about">About</button></div>
+    <div class="links" hidden><h3>Contact</h3></div>
+    <p>POP! Fizz is a fictional brand and an independent design project. No real purchases are processed.</p>
+  </div>
   <button class="endtype" data-go="top" aria-label="POP! Fizz · Back to top">POP! FIZZ<span>↑</span></button>
 </div>
 <span hidden id="instruction">Hold and drag or hold Space to build pressure. Release to burst. Click or press Enter for details.</span>
 <dialog data-lenis-prevent aria-labelledby="heading"><button class="close" aria-label="Close">×</button><small>POP! FIZZ / 330 ML</small><h2 id="heading"></h2><div id="body"></div></dialog>
 <script src="vendor/gsap.min.js"></script>
+<script src="catalog.js"></script>
 <script src="app.js"></script>
 <svg class="stamp" width="0" height="0" style="position:absolute" aria-hidden="true">
 <g fill="var(--ink-label)" fill-rule="evenodd">
@@ -188,4 +203,6 @@
 <script src="grid.js"></script>
 <script src="archive.js"></script>
 <script src="burst.js"></script>
+<script src="shop.js"></script>
+<script src="crack.js"></script>
 </body></html>

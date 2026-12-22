@@ -71,7 +71,7 @@ Abre index.html. En escritorio, [ARCHIVE] abre la colección y TASTING NOTES sub
 - Las flechas de What’s Inside? cambian el sabor en toda la web. En escritorio mueve el puntero sobre la fruta para ampliar el detalle.
 - Selecciona una lata y arrástrala para girarla en 3D. Con teclado usa izquierda y derecha para elegir, arriba y abajo para girar e Inicio para centrar. VIEW CAN abre la ficha con acceso al carrito de prueba.
 - archive.js conecta las dos secciones con el selector original. En el archivo solo la lata activa usa WebGL. Las vistas en reposo de assets/shelf*.webp se renderizaron con la geometría y los mapas originales. El ajuste 2D del hero se aplica también al archivo.
-- assets/taste.webp reúne las cuatro imágenes macro generadas para los perfiles sensoriales. Las notas son ilustrativas y no constituyen una lista de ingredientes.
+- (Hasta la fase 14) assets/taste.webp reunía las cuatro imágenes macro generadas para los perfiles sensoriales. Las notas son ilustrativas y no constituyen una lista de ingredientes.
 - Para reconstruir el HTML portátil después de editar, ejecuta node preview.cjs en esta carpeta. No requiere instalar paquetes.
 
 ## Fase 11 · POP! Burst
@@ -99,3 +99,29 @@ En model/can.js las texturas se ajustan según el tamaño de visualización. Par
 - Para repetir la prueba con Playwright desde el directorio principal usa npm install --prefix model, luego npx --prefix model playwright install chromium y node verify.cjs. La variable opcional CHROMIUM_PATH admite la ruta a un Chromium ya instalado. Para validar el HTML autónomo ejecuta node preview.cjs y node verify.cjs POP-Audit-Preview.html.
 - Para preparar la publicación usa node publish.cjs seguido de la URL HTTPS definitiva, incluida su ruta con barra final. El comando prepara dist/ localmente. Usa una carpeta dist exclusiva para este proyecto. Genera la URL canónica, las direcciones sociales absolutas, los datos WebSite, sitemap.xml y, para un dominio raíz, robots.txt. Si alojas la web en una subcarpeta, administra robots.txt en la raíz del dominio.
 - Publica solo el contenido de dist/ cuando corresponda. No hay transacciones, productos reales, precios ni opiniones de clientes. Los metadatos describen un proyecto creativo ficticio.
+
+
+## Fase 14 · Apertura y pulido final
+
+La visita empieza en la anilla de la misma lata del hero. No es un vídeo ni otro modelo: es el mismo lienzo y la misma geometría con otra proyección, y al terminar vuelve a su sitio.
+
+- crack.js dirige el gesto, la secuencia y el retorno al hero. volume.js sigue calculando la pose. motion.js expone `pressure` para que el titular y las letras salgan con la descarga.
+- model/fizz.js contiene el estampado de la tapa, el líquido, la condensación, el chorro, el gas y la espuma. Una sola llamada de dibujo para todas las partículas; se elimina de memoria al llegar al hero.
+- model/can.js acepta `detail` (solo la lata del hero): anilla con borde enrollado, lengüeta, relieve y sombra de contacto. La cámara cercana es la función `lens`.
+- Se abre tirando con ratón o dedo, con un clic o toque, con la rueda, o con Intro o Espacio. Se omite con Skip intro, Escape o bajando la página.
+- No aparece con movimiento reducido, ahorro de datos, 2D, sin WebGL 2, con 2 hilos o menos, o si el modelo tarda más de 6,5 s. En esos casos se ve el hero original.
+- Parámetro ?intro=0 para entrar directamente al hero.
+- El sonido de la apertura está apagado hasta que se activa. Si se usa ese botón, la elección vale también para Pressure Chamber.
+- grid.js adelanta la ficha para que no quede la pantalla vacía al salir del hero. chamber.js abre la cámara con un iris en lugar de fundir a gris.
+- Los titulares ajustados descuentan el tracking final (inkWidth en app.js).
+
+## Fase 15 · Pase comercial
+
+- catalog.js reúne lo que debe rellenar una tienda real: precios, moneda, enlace de pago, contacto, redes, ingredientes y valores nutricionales. Lo que está vacío no aparece en la web. El total en dinero solo sale si están todos los precios que intervienen.
+- Ficha de producto con tres fotos por sabor, cantidad, cambio de sabor y notas. Carrito y menú laterales. Selector de sabores con foto.
+- shop.js muestra una barra fija con navegación y carrito a partir de What's Inside.
+- What's Inside, Flavor Archive y la barra permiten comprar sin volver al inicio.
+- La campaña tiene tres fotogramas (array campaign). El primero es un render de los cuatro sabores, con versión vertical para móvil.
+- Imágenes: assets/shot-*.webp y film2*.webp son renders de model/can.js. taste0-3.webp y film0-1.webp proceden de las imágenes originales taste.webp y roll.webp, separadas, ampliadas y con el fondo igualado.
+- El acento de Carbon Black pasa de gris a lavanda, el color de su propia etiqueta.
+- verify.cjs usa la barra fija y admite el hueco reservado para la barra de desplazamiento.

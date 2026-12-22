@@ -23,6 +23,7 @@ The experience explores carbonation, pressure and elasticity, transforming the p
 
 Seven chapters. Four flavors. One explosive identity.
 
+- Interactive opening: pull the ring-tab of the real hero can.
 - Interactive 3D beverage cans.
 - Physics-inspired motion and elastic interactions.
 - Scroll-driven product storytelling.

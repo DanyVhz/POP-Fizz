@@ -241,7 +241,15 @@
   });
   const panels=new MutationObserver(()=>{
     if(!dialog.open || reduce.matches)return;
-    gsap.fromTo(dialog,{scaleX:1.04,scaleY:.83,rotation:-1.6},{scaleX:1,scaleY:1,rotation:0,duration:.45,ease:'elastic.out(1,.55)',overwrite:true});
+    const page=dialog.dataset.page;
+    if(page==='cart'||page==='menu'){
+      gsap.fromTo(dialog,{xPercent:100,scaleX:1,scaleY:1,rotation:0},{xPercent:0,duration:.5,ease:'power4.out',overwrite:true,clearProps:'transform'});
+      gsap.fromTo(dialog.querySelectorAll('#body .line'),{x:44,opacity:0},{x:0,opacity:1,duration:.45,stagger:.035,delay:.1,ease:'power3.out',clearProps:'transform,opacity'});
+      return;
+    }
+    if(page==='meet')gsap.fromTo(dialog.querySelector('.shot'),{y:70,rotation:-14,scale:.86},{y:0,rotation:0,scale:1,duration:.8,ease:'elastic.out(1,.62)',clearProps:'transform'});
+    gsap.fromTo(dialog.querySelectorAll('.tiles img'),{y:46,rotation:-9},{y:0,rotation:0,duration:.7,stagger:.05,ease:'elastic.out(1,.6)',clearProps:'transform'});
+    gsap.fromTo(dialog,{xPercent:0,scaleX:1.04,scaleY:.83,rotation:-1.6},{scaleX:1,scaleY:1,rotation:0,duration:.45,ease:'elastic.out(1,.55)',overwrite:true});
   });
   panels.observe(dialog,{attributes:true,attributeFilter:['open']});
   lines.forEach((line,i)=>{
@@ -266,7 +274,27 @@
   }
   reduce.addEventListener('change',reset);
   stage.addEventListener('dock',reset);
-  if(!reduce.matches){
+  const sealed=document.documentElement.classList.contains('sealed');
+  function hintSoon(){
+    hintTimer=setTimeout(()=>{
+      if(held||dialog.open)return;
+      stage.classList.add('hint');
+      setTimeout(()=>stage.classList.remove('hint'),2300);
+    },1300);
+  }
+  // The opening shot drives the same wound-up layout from the moment the can cracks.
+  window.pressure={
+    wind(){Object.assign(state,{squeeze:.92,roll:-9,lift:18,sweep:0});paint()},
+    burst(){
+      releaseBurst(1.09);
+      intro=gsap.timeline({onUpdate:wake,onComplete:paint});
+      intro.to(state,{squeeze:0,roll:9,lift:-26,duration:.30,ease:'power3.out'})
+        .to(state,{roll:0,lift:0,duration:.84,ease:'elastic.out(1,.42)'});
+      hintSoon();
+    },
+    rest(){Object.assign(state,{squeeze:0,roll:0,lift:0,sweep:0});paint();hintSoon()}
+  };
+  if(!reduce.matches&&!sealed){
     // Wind the entire layout up, then vent in one coordinated snap.
     Object.assign(state,{squeeze:.72,roll:-26,lift:44,sweep:-68});
     paint();
@@ -275,10 +303,6 @@
       .call(()=>releaseBurst(1.09))
       .to(state,{squeeze:0,roll:12,lift:-38,sweep:43,duration:.28,ease:'power3.out'})
       .to(state,{roll:0,lift:0,sweep:0,duration:.84,ease:'elastic.out(1,.39)'});
-    hintTimer=setTimeout(()=>{
-      if(held||dialog.open)return;
-      stage.classList.add('hint');
-      setTimeout(()=>stage.classList.remove('hint'),2300);
-    },1300);
+    hintSoon();
   }
 })();

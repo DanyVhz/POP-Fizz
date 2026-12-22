@@ -1,16 +1,12 @@
 (()=>{
  const inside=$('#inside'), shelf=$('.lineup'), lens=$('.loupe');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const notes=[
-  ['#a7d000','#090a05','Fresh lime','Citrus peel','Hard fizz'],
-  ['#cc3401','#fff7e6','Blood orange','Grapefruit zest','Dry finish'],
-  ['#280e07','#fff3df','Dark cola','Roasted spice','Vanilla finish'],
-  ['#fa759e','#150510','Sour cherry','Tart bite','Tonic finish']
- ];
+ const notes=tasteNotes;
  const plates=[...inside.querySelectorAll('.negative')];
  let front=0;
  const title=$('#inside-title');
- function fit(){title.style.setProperty('--stretch',inside.clientWidth*.936/title.offsetWidth)}
+ const narrow=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
+ function fit(){title.style.setProperty('--stretch',narrow.matches?inside.clientWidth*.92/inkWidth(title):1)}
  document.fonts.ready.then(fit);
  new ResizeObserver(fit).observe(inside);
  // Sample the same moving crop through a magnifying glass.
@@ -25,14 +21,17 @@
    const zoom=1.65,w=rect.width*zoom,r=lens.offsetWidth/2;
    const box=inside.getBoundingClientRect();
    Object.assign(lens.style,{left:e.clientX-box.x+'px',top:e.clientY-box.y+'px',
-     backgroundSize:w*2.02+'px '+w*2.02+'px',
-     backgroundPosition:(r-x*zoom-active%2*w*1.02)+'px '+(r-y*zoom-(active>>1)*w*1.02)+'px'});
+     backgroundImage:'url("'+fruit[active]+'")',backgroundSize:w+'px '+w+'px',
+     backgroundPosition:(r-x*zoom)+'px '+(r-y*zoom)+'px'});
  };
  inside.onpointerleave=()=>lens.style.display='none';
  inside.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>selectFlavor((active+4+Number(btn.dataset.step))%4));
  const pictures=['assets/shelf0.webp','assets/shelf1.webp','assets/shelf2.webp','assets/shelf3.webp'];
  shelf.innerHTML=flavors.map(([name],i)=>'<button aria-label="'+number(i+1)+' '+name+'" aria-describedby="spin-help"><img loading="lazy" draggable="false" alt="" src="'+pictures[i]+'"><b>'+number(i+1)+'</b></button>').join('');
  const cans=[...shelf.children];
+ const lane=document.createElement('i');lane.className='lane';shelf.append(lane);
+ function follow(){const can=cans[active];lane.style.width=can.offsetWidth*1.24+'px';lane.style.left=can.offsetLeft-can.offsetWidth*.12+'px'}
+ new ResizeObserver(follow).observe(shelf);
  // One live turntable. The other three poses are offline renders of the same mesh.
  const canvas=document.createElement('canvas');
  canvas.setAttribute('aria-hidden','true');
@@ -107,22 +106,26 @@
    lens.style.display='none';
    front=1-front;
    const plate=plates[front];
-   plate.style.setProperty('--pos',(active%2*100)+'% '+(active>>1)*100+'%');
+   plate.style.backgroundImage=inside.classList.contains('media-ready')?'url("'+fruit[active]+'")':'';
    gsap.killTweensOf(plates);
    plates[1-front].style.zIndex=0;
    plate.style.zIndex=1;
    if(event&&!reduce.matches&&ScrollTrigger.isInViewport(inside)){
-     gsap.fromTo(plate,{clipPath:'circle(0% at 50% 56%)','--zoom':1.16,opacity:1},{clipPath:'circle(80% at 50% 56%)','--zoom':1,duration:.65,ease:'power3.out'});
+     gsap.fromTo(plate,{clipPath:'circle(0% at 50% 50%)','--zoom':1.16,opacity:1},{clipPath:'circle(80% at 50% 50%)','--zoom':1,duration:.65,ease:'power3.out'});
    }else gsap.set(plate,{clipPath:'none',opacity:1,'--zoom':1});
-   inside.querySelectorAll('.tasting span').forEach((el,i)=>el.textContent=number(i+1)+' / '+words[i]);
+   inside.querySelectorAll('.tasting span').forEach((el,i)=>el.innerHTML='<small>0'+(i+1)+'</small>'+words[i]);
    $('.transport small').textContent=number(active+1)+' — 04';
    $('.transport strong').textContent=flavors[active][0];
    cans.forEach((can,i)=>can.setAttribute('aria-pressed',active===i));
    $('.record strong').textContent=flavors[active][0];
    $('.record p').textContent=flavors[active][2];
+   document.querySelectorAll('.quick').forEach(b=>{b.dataset.change=active;b.setAttribute('aria-label','Add '+flavors[active][0]+' to cart')});
+   follow();
    mount();
  }
  rail.addEventListener('flavor',update);update();
+ // The photograph arrives with the section, then only the chosen flavor is fetched.
+ addEventListener('plate',()=>{plates[front].style.backgroundImage='url("'+fruit[active]+'")'});
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
    gsap.fromTo($('.exposure'),{yPercent:-9,scale:1.16},{yPercent:0,scale:1,ease:'none',scrollTrigger:{trigger:inside,start:'top bottom',end:'top top',scrub:true}});
    gsap.fromTo(cans,{'--lean':i=>[14,-9,12,-16][i]+'deg','--rise':i=>[8,19,12,23][i]+'%'},{'--lean':'0deg','--rise':'0%',ease:'power2.out',scrollTrigger:{trigger:shelf,start:'top bottom',end:'center 62%',scrub:true}});

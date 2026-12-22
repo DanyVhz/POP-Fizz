@@ -19,7 +19,7 @@ const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirnam
    await page.goto(html.href);
    await page.evaluate(()=>document.fonts.ready);
    if(!flat)await page.waitForSelector('.product.spatial');
-   assert.equal(await page.evaluate(()=>document.body.scrollWidth),width);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.keyboard.press('Tab');
    assert(await page.locator('.skip').evaluate(el=>el===document.activeElement));
    await page.keyboard.press('Enter');
@@ -33,7 +33,7 @@ const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirnam
    await page.locator('#archive [data-go="burst"]').press('Enter');
    await page.locator('.frames button').last().press('Enter');
    assert.equal(await page.getAttribute('#burst','data-frame'),'1');
-   await page.locator('#burst .issue [data-go="pack"]').press('Enter');
+   await page.locator('.pass').press('Enter');
    if(!flat)await page.waitForSelector('.turntable.live');
    await page.locator('#even').press('Enter');
    await page.waitForSelector('#checkout:focus');
@@ -41,7 +41,7 @@ const {chromium}=require(require.resolve('playwright',{paths:[path.join(__dirnam
    await page.waitForSelector('dialog[open]');
    await page.reload();
    assert.equal(await page.innerText('#count'),'12');
-   await page.locator('#pack [data-open="cart"]').press('Enter');
+   await page.locator('.dock [data-open="cart"]').press('Enter');
    await page.locator('dialog [data-delta="-1"]').press('Enter');
    assert.equal(await page.innerText('#count'),'00');
    await page.locator('[data-undo]').press('Enter');

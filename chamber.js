@@ -29,7 +29,7 @@ const chamber=(()=>{
     ratio=Math.min(1.6,devicePixelRatio,1900/w);
     canvas.width=w*ratio;canvas.height=h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    fit=words.map((b,i)=>unit*(compact?[.47,.35,.39,.45][i]:[.362,.194,.329,.357][i])/b.offsetWidth);
+    fit=words.map((b,i)=>unit*(compact?[.47,.35,.39,.45][i]:[.362,.194,.329,.357][i])/inkWidth(b));
   }
   const rays=Array.from({length:129},(_,i)=>{
     const a=tau*i/128, x=Math.cos(a),y=Math.sin(a);
@@ -41,8 +41,9 @@ const chamber=(()=>{
   function ink(color,alpha,width=1){
     ctx.globalAlpha=limit(alpha);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
+  function aperture(q){return q<=0?0:Math.hypot(w,h)*1.02*phase(q,.02,.62)**1.35}
   function draw(t=0){
-    const q=amount, p=phase(q,.04,.89), darkness=phase(q,.08,.72);
+    const q=amount, p=phase(q,.04,.89), darkness=phase(q,.10,.42);
     const rupture=mode==='venting'&&!reduced.matches;
     const pulse=rupture?Math.exp(-5*t)*Math.sin(t*23):0;
     const x=mix(origin.x,cx,p),y=mix(origin.y,cy,p);
@@ -50,12 +51,17 @@ const chamber=(()=>{
     const rotor=p*1.06+motionLoad*.66+pulse*.45;
     ctx.clearRect(0,0,w,h);
     ctx.save();ctx.translate(x,y);
-    ctx.fillStyle='#090a09';ctx.globalAlpha=darkness;ctx.fillRect(-w,-h,2*w,2*h);
+    // The chamber opens as an iris from the can, so cream and black never mix to grey.
+    const iris=aperture(q);
+    if(iris<Math.hypot(w,h)){
+      ctx.beginPath();ctx.arc(0,0,iris+r*.09*(1-p),0,tau);ctx.fillStyle=accent;ctx.fill();
+      ctx.beginPath();ctx.arc(0,0,iris,0,tau);ctx.fillStyle='#090a09';ctx.fill();ctx.clip();
+    }else{ctx.fillStyle='#090a09';ctx.fillRect(-w,-h,2*w,2*h)}
     const glow=ctx.createRadialGradient(0,0,0,0,0,r*(1.55+load*.4+pulse*.22));
     glow.addColorStop(0,accent+'ac');glow.addColorStop(.52,accent+'38');glow.addColorStop(1,accent+'00');
     ctx.fillStyle=glow;ctx.globalAlpha=darkness*(.63+load*.35);ctx.fillRect(-2*r,-2*r,r*4,r*4);
     ctx.save();ctx.rotate(rotor);
-    const line=darkness>.52?'#efeedc':'#24251f';
+    const line='#efeedc';
     // Nine evenly sampled rectangles unbend into independent concentric dials.
     for(let i=0;i<9;i++){
       const s=1/(1+i*.154), radius=r*([3.28,2.77,2.36,2.02,1.68,1.42,1.22,1.05,.81][i]-motionLoad*.14+pulse*.14);
@@ -142,10 +148,10 @@ const chamber=(()=>{
     amount=q;base=state;
     if(q<.91 && mode!=='ready')reset();
     root.style.visibility=q?'visible':'hidden';
-    stage.classList.toggle('dark',q>.39);
+    stage.classList.toggle('dark',q>0&&aperture(q)>h*.52);
     root.inert=q<.84;
     if(!q){sheet.style.opacity='';return}
-    sheet.style.opacity=1-phase(q,0,.49);
+    sheet.style.opacity=aperture(q)<Math.hypot(w,h)?1:0;
     const opacity=phase(q,.61,.92);
     root.querySelectorAll('h2,.valve,.instrument,.telemetry').forEach(el=>el.style.opacity=opacity);
     if(!raf)draw();
@@ -242,12 +248,20 @@ const chamber=(()=>{
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){reset();ac?.suspend().catch(()=>{})}
   });
-  sound.onclick=()=>{
-    enabled=!enabled;
+  function setSound(value){
+    enabled=value;
     if(master)master.gain.setTargetAtTime(enabled ? .42:0,ac.currentTime,.015);
     sound.textContent=enabled?'◖)) SOUND ON':'◖× SOUND OFF';
     sound.setAttribute('aria-pressed',enabled);
     sound.setAttribute('aria-label',enabled?'Sound on':'Sound off');
-  };
-  return {measure,render};
+  }
+  sound.onclick=()=>setSound(!enabled);
+  // Shared with the opening shot, which stays silent until its own switch is used.
+  const voice={set:setSound,arm:audio,tone,open(){
+    if(!audio())return;
+    tone(3400,700,.05,.7,0,true);tone(1500,240,.05,.22);tone(230,48,.30,.55,.012);
+    tone(7200,1700,1.5,.5,.03,true);tone(3000,900,.55,.22,.05,true);
+    for(let i=0;i<22;i++)tone(620+Math.random()*1500,2500,.05,.036,.28+Math.random()*1.7);
+  }};
+  return {measure,render,voice};
 })();

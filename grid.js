@@ -96,7 +96,7 @@
       sheet.inert=!chapter;heroControls.forEach(el=>el.inert=chapter);
     }
     const turn=ramp(p,.07,.87),bend=Math.sin(turn*Math.PI);
-    const open=ramp(p,.17,.73),close=ramp(p,0,.37);
+    const open=ramp(p,.02,.47),close=ramp(p,0,.37);
     sheet.style.visibility=p===0?'hidden':'visible';
     sheet.style.clipPath=open===1?'none':'polygon('+(101-open*123)+'% 0,100% 0,100% 100%,'+(123-open*123)+'% 100%)';
     stage.style.setProperty('--pull',-ramp(p,.08,.72)*innerWidth*.7+'px');
@@ -105,7 +105,7 @@
     wipe.style.opacity=1-ramp(p,.19,.5);
     copy.style.transformOrigin='right center';
     copy.style.transform='translateY('+(-58*close)+'%) skewY('+(-7*close)+'deg) scaleY('+(1-.8*close)+')';
-    copy.style.opacity=1-ramp(p,.08,.27);
+    copy.style.opacity=1-ramp(p,.12,.32);
     sub.forEach(el=>el.style.opacity=1-ramp(p,0,.18));
     can.style.translate=(turn*dx+(mobile?innerWidth*.12*bend:0))+'px '+(turn*dy-bend*(mobile?18:innerHeight*.057))+'px';
     can.style.rotate=(-17*turn-27*bend)+'deg';
@@ -117,13 +117,13 @@
     if(p===0)return;
     const impact=ramp(p,.47,.86);
     field(impact);
-    box.style.clipPath='inset(0 0 0 '+((1-ramp(p,.21,.56))*100)+'%)';
+    box.style.clipPath='inset(0 0 0 '+((1-ramp(p,.12,.46))*100)+'%)';
     headlines.forEach((line,i)=>{
-      const a=ramp(p,.32+i*.055,.72+i*.06);
+      const a=ramp(p,.16+i*.05,.56+i*.06);
       line.style.fontVariationSettings="'wdth' "+Math.round(73+a*43)+", 'wght' 900";
       line.style.transform='scaleY('+a+') skewX('+((1-a)*-23)+'deg)';
     });
-    const ink=ramp(p,.72,.95);
+    const ink=ramp(p,.60,.86);
     details.forEach(el=>el.style.opacity=ink);
     $('.leaders').style.strokeDasharray=(ink*245)+' 250';
   }
