@@ -64,7 +64,7 @@ Plain HTML, CSS and JavaScript with Three.js, GSAP, ScrollTrigger and Lenis. The
 - The opening can always be skipped, by button, Escape or [`?intro=0`](https://danyvhz.github.io/POP-Fizz/?intro=0).
 - The hero can, chamber, archive and pack builder all work from the keyboard.
 
-**Known gaps.** Performance hasn't been measured on physical phones, a manual screen-reader pass is pending, and axe-core still flags a few landmark, heading and button-label issues.
+**Known gaps.** Performance hasn't been measured on physical phones and a manual screen-reader pass is pending. axe-core 4 reports no violations on the initial 3D page at 1366 and 390 px with reduced motion on; automated checks don't cover everything.
 
 ## Run it locally
 
