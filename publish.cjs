@@ -4,13 +4,10 @@ const path=require('node:path');
 process.chdir(__dirname);
 const address=new URL(process.argv[2]);
 if(address.protocol!=='https:'||address.search||address.hash||address.username||address.password||!address.pathname.endsWith('/'))throw Error('Provide an HTTPS directory URL ending in /');
-const base=address.href,card=new URL('social.jpg',base).href;
+const base=address.href;
 const out=path.join(__dirname,'dist');
 fs.mkdirSync(out,{recursive:true});
-const html=fs.readFileSync('index.html','utf8')
- .replaceAll('content="social.jpg"','content="'+card+'"')
- .replace('</head>','<link rel="canonical" href="'+base+'">\n<meta property="og:url" content="'+base+'">\n</head>')
- .replace('"@type":"WebSite"', '"@type":"WebSite","url":'+JSON.stringify(base));
+const html=fs.readFileSync('index.html','utf8').replaceAll('https://danyvhz.github.io/POP-Fizz/',base);
 for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.js')||['style.css','social.jpg','vendor','assets'].includes(f))){
  fs.cpSync(file,path.join(out,file),{recursive:true});
 }

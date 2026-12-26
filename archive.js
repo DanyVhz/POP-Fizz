@@ -119,7 +119,7 @@
    cans.forEach((can,i)=>can.setAttribute('aria-pressed',active===i));
    $('.record strong').textContent=flavors[active][0];
    $('.record p').textContent=flavors[active][2];
-   document.querySelectorAll('.quick').forEach(b=>{b.dataset.change=active;b.setAttribute('aria-label','Add '+flavors[active][0]+' to cart')});
+   document.querySelectorAll('.quick').forEach(b=>{b.dataset.change=active;b.setAttribute('aria-label','Add to cart + '+flavors[active][0])});
    follow();
    mount();
  }
