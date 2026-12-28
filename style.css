@@ -1028,3 +1028,6 @@ dialog:is([data-page=about],[data-page=bubble]) h2{font-size:clamp(40px,5vw,72px
 }
 @media(min-width:821px){#burst[data-frame="0"] .film{background-position:100% center}}
 html:has(dialog[open]){background:#060605}
+
+/* Author credit reads as part of the sentence. */
+p a[rel=author]{display:inline!important;margin:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.2em}
